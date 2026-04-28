@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizAI — Adaptive Learning Platform</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ─── LOGIN SCREEN ─── -->
+    <div id="login-screen" class="screen active">
+      <div class="login-wrap">
+        <div class="login-hero">
+          <div class="brand-logo">QuizAI</div>
+          <p class="brand-tagline">Adaptive learning powered by AI</p>
+          <ul class="feature-list">
+            <li>Real-time difficulty adaptation</li>
+            <li>IRT-based ability estimation</li>
+            <li>Role-based dashboards</li>
+            <li>Analytics &amp; progress tracking</li>
+          </ul>
+        </div>
+        <div class="login-form-panel">
+          <!-- Login Form -->
+          <div class="login-card" id="login-card">
+            <h2 class="login-title">Sign in</h2>
+            <div class="form-group">
+              <label for="login-role">Role</label>
+              <select id="login-role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" value="demo@quizai.com" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="login-pass">Password</label>
+              <input type="password" id="login-pass" value="demo1234" placeholder="Password" />
+            </div>
+            <button class="btn btn-primary btn-full" onclick="App.login()">Sign in</button>
+            <div class="form-footer">
+              <p class="text-muted">Don't have an account? <a href="#" class="link-primary" onclick="App.toggleSignup(event)">Create one</a></p>
+            </div>
+          </div>
+
+          <!-- Signup Form -->
+          <div class="login-card hidden" id="signup-card">
+            <h2 class="login-title">Create Account</h2>
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <input type="text" id="signup-name" placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="signup-pass">Password</label>
+              <input type="password" id="signup-pass" placeholder="At least 8 characters" />
+            </div>
+            <div class="form-group">
+              <label for="signup-confirm">Confirm Password</label>
+              <input type="password" id="signup-confirm" placeholder="Confirm password" />
+            </div>
+            <div class="form-group">
+              <label for="signup-role">I am a:</label>
+              <select id="signup-role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="App.signup()">Create Account</button>
+            <div class="form-footer">
+              <p class="text-muted">Already have an account? <a href="#" class="link-primary" onclick="App.toggleSignup(event)">Sign in</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── STUDENT SCREEN ─── -->
+    <div id="student-screen" class="screen">
+      <nav class="navbar">
+        <span class="nav-brand">QuizAI</span>
+        <div class="nav-center">
+          <div class="ai-chip"><span class="ai-dot"></span>AI active</div>
+        </div>
+        <div class="nav-user">
+          <span id="stu-name-display">Arjun Sharma</span>
+          <div class="avatar avatar-purple" id="stu-avatar" onclick="UI.goToTab('stu-profile')" style="cursor: pointer;">AS</div>
+        </div>
+      </nav>
+      <div class="tab-bar">
+        <button class="tab active" onclick="UI.stuTab(this,'stu-dashboard')">Dashboard</button>
+        <button class="tab" onclick="UI.stuTab(this,'stu-quiz')">Take Quiz</button>
+        <button class="tab" onclick="UI.stuTab(this,'stu-history')">History</button>
+        <button class="tab" onclick="UI.stuTab(this,'stu-notifications')">Notifications</button>
+        <button class="tab" onclick="UI.stuTab(this,'stu-profile')">Profile</button>
+      </div>
+      <div class="screen-body">
+        <div id="stu-dashboard" class="tab-panel active" data-role="student"></div>
+        <div id="stu-quiz"      class="tab-panel" data-role="student"></div>
+        <div id="stu-history"   class="tab-panel" data-role="student"></div>
+        <div id="stu-notifications" class="tab-panel" data-role="student"></div>
+        <div id="stu-profile"   class="tab-panel" data-role="student"></div>
+      </div>
+    </div>
+
+    <!-- ─── TEACHER SCREEN ─── -->
+    <div id="teacher-screen" class="screen">
+      <nav class="navbar">
+        <span class="nav-brand">QuizAI</span>
+        <div class="nav-user">
+          <span id="tch-name-display">Dr. Priya Mehta</span>
+          <div class="avatar avatar-teal" id="tch-avatar" onclick="UI.goToTab('tch-profile')" style="cursor: pointer;">PM</div>
+        </div>
+      </nav>
+      <div class="tab-bar">
+        <button class="tab active" onclick="UI.tchTab(this,'tch-dashboard')">Dashboard</button>
+        <button class="tab" onclick="UI.tchTab(this,'tch-create')">Create Quiz</button>
+        <button class="tab" onclick="UI.tchTab(this,'tch-students')">Students</button>
+        <button class="tab" onclick="UI.tchTab(this,'tch-notifications')">Notifications</button>
+        <button class="tab" onclick="UI.tchTab(this,'tch-profile')">Profile</button>
+      </div>
+      <div class="screen-body">
+        <div id="tch-dashboard"     class="tab-panel active" data-role="teacher"></div>
+        <div id="tch-create"        class="tab-panel" data-role="teacher"></div>
+        <div id="tch-students"      class="tab-panel" data-role="teacher"></div>
+        <div id="tch-notifications" class="tab-panel" data-role="teacher"></div>
+        <div id="tch-profile"       class="tab-panel" data-role="teacher"></div>
+      </div>
+    </div>
+
+    <!-- ─── ADMIN SCREEN ─── -->
+    <div id="admin-screen" class="screen">
+      <nav class="navbar">
+        <span class="nav-brand">QuizAI</span>
+        <div class="nav-user">
+          <span id="adm-name-display">Administrator</span>
+          <div class="avatar avatar-amber" id="adm-avatar" onclick="UI.goToTab('adm-profile')" style="cursor: pointer;">AD</div>
+        </div>
+      </nav>
+      <div class="tab-bar">
+        <button class="tab active" onclick="UI.admTab(this,'adm-overview')">System Overview</button>
+        <button class="tab" onclick="UI.admTab(this,'adm-ai')">AI Performance</button>
+        <button class="tab" onclick="UI.admTab(this,'adm-users')">Users</button>
+        <button class="tab" onclick="UI.admTab(this,'adm-reports')">Reports</button>
+        <button class="tab" onclick="UI.admTab(this,'adm-profile')">Profile</button>
+      </div>
+      <div class="screen-body">
+        <div id="adm-overview" class="tab-panel active" data-role="admin"></div>
+        <div id="adm-ai"       class="tab-panel" data-role="admin"></div>
+        <div id="adm-users"    class="tab-panel" data-role="admin"></div>
+        <div id="adm-reports"  class="tab-panel" data-role="admin"></div>
+        <div id="adm-profile"  class="tab-panel" data-role="admin"></div>
+      </div>
+    </div>
+
+  </div><!-- #app -->
+
+  <!-- Scripts (order matters) -->
+  <script src="js/data.js"></script>
+  <script src="js/ai-engine.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

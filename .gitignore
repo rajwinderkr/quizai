@@ -1,0 +1,8 @@
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local data
+localStorage_dump.json
